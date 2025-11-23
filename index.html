@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Kak Dewy 🎀</title>
+
+<!-- Cute Font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: linear-gradient(135deg, #ffb1d6, #ffd6ec, #ffe8f4);
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(28px, 6vw, 45px);
+    color: #ff4fa7;
+    margin-top: 30px;
+    animation: glow 2s infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #ff9ccf; }
+    to { text-shadow: 0 0 25px #ff57b9; }
+  }
+
+  .message {
+    width: 90%;
+    margin: 10px auto;
+    font-size: clamp(15px, 4.2vw, 20px);
+    line-height: 1.6;
+    color: #4e4e4e;
+    animation: fadeIn 2s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  .slider {
+    width: clamp(230px, 70vw, 300px);
+    height: clamp(230px, 70vw, 300px);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px auto;
+    border: 4px solid white;
+    box-shadow: 0px 0px 20px rgba(255, 105, 180, 0.7);
+  }
+
+  .slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #musicBtn {
+    padding: 10px 18px;
+    background: #ff78bc;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: clamp(14px, 4vw, 18px);
+    margin: 15px auto;
+    display: block;
+    box-shadow: 0px 0px 10px rgba(255, 20, 147, 0.6);
+    transition: 0.3s;
+  }
+
+  #musicBtn:hover {
+    transform: scale(1.08);
+  }
+
+  .footer {
+    font-size: clamp(15px, 4vw, 18px);
+    margin-bottom: 30px;
+    color: #ff4fa7;
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<audio id="bgmusic" loop>
+  <source src="SnapTik.Net_7567246114068434197.mp3" type="audio/mpeg">
+</audio>
+
+<h1>🎀 Happy Birthday Kak Dewy 🎀</h1>
+
+<p class="message">
+</p> 
+ Wyatb, kak!!
+</p>
+ Semoga sehat selalu, bahagia terus, rezekinya
+ ngalir kayak wifi unlimited, and segala hal baik
+ yang kak dewy inginkan tercapai💗🙌
+</p>
+from: pacar haechan✨
+</p>
+
+<div class="slider">
+  <img id="photo" src="foto1.jpg">
+  <img id="photo" src="foto2.jpg">
+  
+</div>
+
+<p class="footer">23 November</p>
+
+<button id="musicBtn">▶ Putar Musik</button>
+
+<canvas id="confetti"></canvas>
+
+<script>
+// === Photo Slideshow ===
+let photos = [
+  "foto1.jpg",
+  "foto2.jpg",
+  "foto3.jpg",
+  "foto4.jpg"
+];
+
+let i = 0;
+setInterval(() => {
+  i = (i + 1) % photos.length;
+  document.getElementById("photo").src = photos[i];
+}, 3000);
+
+// === Music Button ===
+let audio = document.getElementById("bgmusic");
+let btn = document.getElementById("musicBtn");
+let playing = false;
+
+btn.onclick = () => {
+  if (!playing) {
+    audio.play();
+    btn.textContent = "⏸ Pause Musik";
+  } else {
+    audio.pause();
+    btn.textContent = "▶ Putar Musik";
+  }
+  playing = !playing;
+};
+
+// === Confetti ===
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+const pieces = [];
+const colors = ['#ff9bcf', '#ff88bf', '#ffffff', '#ffd2ea'];
+
+function ConfettiPiece() {
+  this.x = Math.random() * canvas.width;
+  this.y = Math.random() * canvas.height - canvas.height;
+  this.size = Math.random() * 7 + 4;
+  this.speed = Math.random() * 2 + 1;
+  this.color = colors[Math.floor(Math.random() * colors.length)];
+}
+
+for (let i = 0; i < 120; i++) pieces.push(new ConfettiPiece());
+
+function update() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let p of pieces) {
+    p.y += p.speed;
+    if (p.y > canvas.height) p.y = -10;
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+  }
+  requestAnimationFrame(update);
+}
+
+update();
+
+</script>
+</body>
+</html>
+   
